@@ -1,15 +1,12 @@
-<!doctype html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-    <main>
-        <h1>Id przekazane przez URL, do kontrolera i na widok: <?= $projectId ?></h1>
-    </main>
-</body>
-</html>
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/partials/header.html.php';
+?>
+<section class="card">
+    <h1>Projekt #<?= htmlspecialchars((string) $projectId, ENT_QUOTES, 'UTF-8') ?></h1>
+    <p>Szczegóły wybranego rekordu przekazanego przez parametr ścieżki URL.</p>
+    <a class="btn btn-outline" href="/projects">Wróć do listy</a>
+</section>
+<?php require __DIR__ . '/partials/footer.html.php'; ?>
