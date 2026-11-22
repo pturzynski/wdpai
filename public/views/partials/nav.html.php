@@ -17,4 +17,13 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
             </a>
         </li>
     </ul>
+    <button
+        type="button"
+        class="btn btn-outline theme-toggle"
+        data-theme-toggle
+        aria-label="Przełącz motyw jasny lub ciemny"
+        aria-pressed="false"
+    >
+        Motyw
+    </button>
 </nav>
