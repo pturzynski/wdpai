@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+?>
+<nav class="site-nav" aria-label="Nawigacja główna">
+    <ul class="site-nav__list">
+        <li>
+            <a href="/" class="site-nav__link<?= $currentPath === '/' ? ' is-active' : '' ?>"<?= $currentPath === '/' ? ' aria-current="page"' : '' ?>>
+                Start
+            </a>
+        </li>
+        <li>
+            <a href="/projects" class="site-nav__link<?= str_starts_with($currentPath, '/projects') ? ' is-active' : '' ?>"<?= str_starts_with($currentPath, '/projects') ? ' aria-current="page"' : '' ?>>
+                Projekty
+            </a>
+        </li>
+    </ul>
+</nav>

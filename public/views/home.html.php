@@ -1,16 +1,12 @@
-<!doctype html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-    <main>
-        <h1>Strona główna</h1>
-        <a href="/projects">Zobacz projekty</a>
-    </main>
-</body>
-</html>
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/partials/header.html.php';
+?>
+<section class="card">
+    <h1>SplitIt</h1>
+    <p>Dziel wspólne zakupy, rachunki i wyjazdy ze znajomymi oraz współlokatorami.</p>
+    <a class="btn btn-primary" href="/projects">Zobacz projekty</a>
+</section>
+<?php require __DIR__ . '/partials/footer.html.php'; ?>
