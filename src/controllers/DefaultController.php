@@ -20,7 +20,7 @@ final class DefaultController extends AppController
             'pageTitle' => '400 — Nieprawidłowe żądanie',
             'statusCode' => 400,
             'heading' => 'Nieprawidłowe żądanie',
-            'message' => 'Podany identyfikator lub parametr w adresie URL jest niepoprawny.',
+            'message' => 'Podany identyfikator w adresie URL jest niepoprawny.',
         ]);
     }
 
@@ -29,17 +29,6 @@ final class DefaultController extends AppController
         http_response_code(404);
         $this->render('not-found', [
             'pageTitle' => '404 — Nie znaleziono strony',
-        ]);
-    }
-
-    public function methodNotAllowed(): void
-    {
-        http_response_code(405);
-        $this->render('error', [
-            'pageTitle' => '405 — Niedozwolona metoda HTTP',
-            'statusCode' => 405,
-            'heading' => 'Niedozwolona metoda',
-            'message' => 'Ta ścieżka nie obsługuje użytej metody HTTP.',
         ]);
     }
 }

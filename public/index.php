@@ -15,15 +15,13 @@ $routing->get('/projects', ProjectController::class, 'index');
 $routing->getRegex('~^/projects/status/(?P<status>planned|active|completed)$~', ProjectController::class, 'byStatus');
 $routing->get('/projects/{id}', ProjectController::class, 'show');
 
-$statusCode = $routing->dispatch(
+$status = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'] ?? 'GET',
     $_SERVER['REQUEST_URI'] ?? '/',
 );
 
-$defaultController = new DefaultController();
-match ($statusCode) {
-    200 => null,
-    400 => $defaultController->badRequest(),
-    405 => $defaultController->methodNotAllowed(),
-    default => $defaultController->notFound(),
-};
+if ($status === 400) {
+    (new DefaultController())->badRequest();
+} elseif ($status === 404) {
+    (new DefaultController())->notFound();
+}
