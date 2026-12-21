@@ -261,6 +261,41 @@ textarea:focus {
     flex: 1;
 }
 
+/* --- Formularze uwierzytelniania i komunikaty --- */
+.auth-card {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.alert {
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: var(--font-size-sm);
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: var(--space-4);
+}
+
+.alert-error {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+    background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+
+.alert-success {
+    color: var(--color-success);
+    border-color: var(--color-success);
+    background: color-mix(in srgb, var(--color-success) 10%, transparent);
+}
+
 @media (max-width: 640px) {
     .site-header__inner {
         flex-wrap: wrap;

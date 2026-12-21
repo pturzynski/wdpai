@@ -16,6 +16,11 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
                 Projekty
             </a>
         </li>
+        <li>
+            <a href="/register" class="site-nav__link<?= $currentPath === '/register' ? ' is-active' : '' ?>"<?= $currentPath === '/register' ? ' aria-current="page"' : '' ?>>
+                Rejestracja
+            </a>
+        </li>
     </ul>
     <button
         type="button"
